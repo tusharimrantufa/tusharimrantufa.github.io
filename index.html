@@ -70,6 +70,17 @@
   .card:hover,.mini:hover,.stat:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(16,42,86,.12)}
   figure img{transition:transform .35s ease}
   figure:hover img{transform:scale(1.04)}
+
+  @media(max-width:760px){#navLinks{display:none;width:100%}#navLinks.open{display:block}#navLinks a{display:block;padding:10px 0;margin:0;border-top:1px solid rgba(255,255,255,.15)}}
+  @media(min-width:761px){#menuBtn{display:none}}
+  .bigcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px}
+  .bigcard{border-radius:18px;padding:22px;color:#fff;text-decoration:none;display:block;position:relative;overflow:hidden}
+  .bigcard h3{color:#fff;font-size:1.25rem;margin:0 0 6px}
+  .bigcard p{margin:0 0 14px;opacity:.95}
+  .bigcard .go{background:#fff;border-radius:999px;padding:9px 18px;font-weight:700;display:inline-block}
+  .visitors{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+  .visitors div{flex:1;min-width:150px;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;background:#fcfbf7}
+  .visitors b{display:block;font-size:1.8rem;color:var(--green)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>h1,h2{font-family:"Playfair Display",Georgia,serif;letter-spacing:.2px}.sans,body{font-family:Inter,system-ui,sans-serif}h2{border-bottom:3px solid #c9a227;display:inline-block;padding-bottom:4px}.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.photo-grid figure{margin:0;position:relative}.photo-grid img{width:100%;height:190px;object-fit:cover;border-radius:10px;display:block}.photo-grid figcaption{position:absolute;top:8px;left:8px;background:#0a2540;color:#fff;border:2px solid #c9a227;border-radius:999px;min-width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700}
@@ -86,8 +97,8 @@
 
 <nav class="sans">
   <div class="wrap">
-    <span class="brand">Tushar Imran Tufa Hridoy</span>
-    <span>
+    <span class="brand">Tushar Imran Tufa Hridoy</span><span id="google_translate_element" class="sans"></span><button id="menuBtn" aria-label="Menu" style="background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:6px 12px;font-size:1.1rem;cursor:pointer">☰</button>
+    <span id="navLinks">
       <a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#photos">Photos</a> <a href="#contact">Contact</a>
     </span>
   </div>
@@ -369,7 +380,17 @@
       <tr><td>WhatsApp</td><td><a href="https://wa.me/8801604465544" target="_blank" rel="noopener">Message me on WhatsApp</a></td></tr>
       <tr><td>Location</td><td>Rajshahi, Bangladesh</td></tr>
     </table>
-  </section>
+  
+    <div class="bigcards sans">
+      <a class="bigcard" style="background:#1877f2" href="https://www.facebook.com/share/1EcWhPe9Ah/" target="_blank" rel="noopener"><h3>My Facebook Profile</h3><p>Follow me and stay connected — tap to visit my profile.</p><span class="go" style="color:#1877f2">Visit Profile ↗</span></a>
+      <a class="bigcard" style="background:#0a66c2" href="https://www.linkedin.com/in/md-tushar-imran-tufa" target="_blank" rel="noopener"><h3>My LinkedIn</h3><p>My professional profile, roles and certificates.</p><span class="go" style="color:#0a66c2">Connect ↗</span></a>
+      <a class="bigcard" style="background:#128c4a" href="https://wa.me/8801604465544" target="_blank" rel="noopener"><h3>WhatsApp</h3><p>Message me directly — tap to start a chat.</p><span class="go" style="color:#128c4a">Chat Now ↗</span></a>
+      <a class="bigcard" style="background:#8a6d1f" href="mailto:tusharimrantufa@gmail.com"><h3>My Email</h3><p>tusharimrantufa@gmail.com — tap to write to me.</p><span class="go" style="color:#8a6d1f">Send Email ↗</span></a>
+      <a class="bigcard" style="background:#24292f" href="https://github.com/tusharimrantufa" target="_blank" rel="noopener"><h3>My GitHub</h3><p>Projects and work I am building, bit by bit.</p><span class="go" style="color:#24292f">View GitHub ↗</span></a>
+      <a class="bigcard" style="background:#000" href="https://x.com/TusharImranTufa" target="_blank" rel="noopener"><h3>My X</h3><p>@TusharImranTufa — thoughts and updates.</p><span class="go" style="color:#000">Follow ↗</span></a>
+    </div>
+    <div class="visitors sans"><div><b id="visToday">–</b><span>Today's visits</span></div><div><b id="visTotal">–</b><span>Total visits</span></div></div>
+</section>
 
 </main>
 
@@ -378,5 +399,14 @@
   Built and published with GitHub Pages · Built and updated by me, a little at a time · Last updated December 2026.</p>
 </footer>
 
+
+<script>
+document.getElementById('menuBtn').onclick=function(){document.getElementById('navLinks').classList.toggle('open')};
+function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,bn,ar,de,zh-CN,ja,ko,fr,es,it,hi',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element')}
+(function(){var d=new Date().toISOString().slice(0,10);
+document.getElementById('visTotal').innerHTML='<img alt="Total visits" src="https://visitor-badge.laobi.icu/badge?page_id=tusharimrantufa.github.io.total&left_text=visits">';
+document.getElementById('visToday').innerHTML='<img alt="Today visits" src="https://visitor-badge.laobi.icu/badge?page_id=tusharimrantufa.github.io.'+d+'&left_text=today">';})();
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>

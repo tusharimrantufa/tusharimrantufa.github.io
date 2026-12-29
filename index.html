@@ -62,9 +62,25 @@
     .monogram{width:104px;height:104px;font-size:2.1rem}
     section{padding:24px 20px} nav a{margin-left:10px}
   }
+
+  .cta a{position:relative;overflow:hidden}
+  .cta a::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.5s ease-in-out infinite}
+  @keyframes shine{0%{left:-80%}55%{left:130%}100%{left:130%}}
+  .card,.mini,.stat{transition:transform .25s ease,box-shadow .25s ease}
+  .card:hover,.mini:hover,.stat:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(16,42,86,.12)}
+  figure img{transition:transform .35s ease}
+  figure:hover img{transform:scale(1.04)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<style>h1,h2{font-family:"Playfair Display",Georgia,serif;letter-spacing:.2px}.sans,body{font-family:Inter,system-ui,sans-serif}h2{border-bottom:3px solid #c9a227;display:inline-block;padding-bottom:4px}.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.photo-grid figure{margin:0;position:relative}.photo-grid img{width:100%;height:190px;object-fit:cover;border-radius:10px;display:block}.photo-grid figcaption{position:absolute;top:8px;left:8px;background:#0a2540;color:#fff;border:2px solid #c9a227;border-radius:999px;min-width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700}</style>
+<style>h1,h2{font-family:"Playfair Display",Georgia,serif;letter-spacing:.2px}.sans,body{font-family:Inter,system-ui,sans-serif}h2{border-bottom:3px solid #c9a227;display:inline-block;padding-bottom:4px}.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.photo-grid figure{margin:0;position:relative}.photo-grid img{width:100%;height:190px;object-fit:cover;border-radius:10px;display:block}.photo-grid figcaption{position:absolute;top:8px;left:8px;background:#0a2540;color:#fff;border:2px solid #c9a227;border-radius:999px;min-width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .cta a{position:relative;overflow:hidden}
+  .cta a::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.5s ease-in-out infinite}
+  @keyframes shine{0%{left:-80%}55%{left:130%}100%{left:130%}}
+  .card,.mini,.stat{transition:transform .25s ease,box-shadow .25s ease}
+  .card:hover,.mini:hover,.stat:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(16,42,86,.12)}
+  figure img{transition:transform .35s ease}
+  figure:hover img{transform:scale(1.04)}
+</style>
 </head>
 <body>
 
@@ -110,7 +126,7 @@
     <div class="stats sans" style="margin-top:20px">
       <div class="stat"><b>2028</b><span>Expected BSS graduation, University of Rajshahi</span></div>
       <div class="stat"><b>6.0</b><span>IELTS Academic (CEFR B2)</span></div>
-      <div class="stat"><b>5+</b><span>Leadership &amp; volunteer roles</span></div>
+      <div class="stat"><b>10+</b><span>Leadership &amp; volunteer roles</span></div>
       <div class="stat"><b>40 hrs</b><span>Aspire Leaders Program 2026</span></div>
     </div>
   </section>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tusharimrantufa.github.io/sitemap.xml

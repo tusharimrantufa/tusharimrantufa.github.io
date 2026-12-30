@@ -497,10 +497,7 @@ function closeBox(){document.getElementById('lightbox').style.display='none'}
 function zoomImg(f){z*=f;document.getElementById('lightImg').style.transform='scale('+z+')'}
 document.querySelectorAll('#photos img, .gallery img, figure img').forEach(function(im){im.style.cursor='zoom-in';im.onclick=function(e){e.preventDefault();z=1;var li=document.getElementById('lightImg');li.src=im.src;li.style.transform='scale(1)';document.getElementById('lightbox').style.display='flex'}});
 document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this)closeBox()});
-</script><style id="gmail-permanent">
-header a[href^="mailto"],a[href^="mailto"]{background:#fff!important;color:#111!important;border:3px solid transparent!important;background-image:linear-gradient(#fff,#fff),linear-gradient(90deg,#4285f4 0 25%,#ea4335 25% 50%,#fbbc05 50% 75%,#34a853 75% 100%)!important;background-origin:border-box!important;background-clip:padding-box,border-box!important;border-radius:8px!important}
-header a[href^="mailto"] *,a[href^="mailto"] *{color:#111!important;background:transparent!important}
-</style><div style="text-align:center;padding:28px"><button onclick="window.print()" style="background:#0b2239;color:#facc15;border:2px solid #c9a227;padding:14px 28px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer">Download Portfolio (PDF)</button></div>
+</script><div style="text-align:center;padding:28px"><button onclick="window.print()" style="background:#0b2239;color:#facc15;border:2px solid #c9a227;padding:14px 28px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer">Download Portfolio (PDF)</button></div>
 <script>
 (function(){
  var dict={'About Me':'আমার সম্পর্কে','Education':'শিক্ষা','Experience':'অভিজ্ঞতা','Skills':'দক্ষতা','Certificates':'সার্টিফিকেট','Photos':'ছবি','Contact':'যোগাযোগ','Focus Areas':'আগ্রহের ক্ষেত্র','Languages':'ভাষা'};
@@ -510,5 +507,14 @@ header a[href^="mailto"] *,a[href^="mailto"] *{color:#111!important;background:t
   if(t==='বাংলা')el.onclick=function(e){e.preventDefault();setBN()};
   if(t==='EN')el.onclick=function(e){e.preventDefault();setEN()};});
 })();
+</script><style id="gmail-normal">
+a[href^="mailto"]{border:none!important;background:transparent!important}
+header a[href^="mailto"]{background:#fff!important;color:#111!important;border:1px solid #d1d5db!important}
+</style>
+<script>
+function setLang(l){document.cookie='googtrans=/en/'+l+';path=/';document.cookie='googtrans=/en/'+l+';path=/;domain=.tusharimrantufa.github.io';location.reload()}
+document.querySelectorAll('button,a').forEach(function(el){var t=el.textContent.trim();
+ if(t==='বাংলা')el.onclick=function(e){e.preventDefault();setLang('bn')};
+ if(t==='EN')el.onclick=function(e){e.preventDefault();setLang('en')};});
 </script></body>
 </html>

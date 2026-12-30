@@ -486,5 +486,16 @@ header a[href^="mailto"]{color:#111!important}
 header a[href^="mailto"] *{color:#111!important}
 #shareBtn circle{fill:#ffffff!important}
 #shareBtn line{stroke:#ffffff!important}
-</style></body>
+</style><div id="lightbox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:300;align-items:center;justify-content:center;flex-direction:column">
+<img id="lightImg" style="max-width:96vw;max-height:86vh;border-radius:10px">
+<div style="margin-top:12px"><button onclick="zoomImg(1.25)" style="font-size:22px;padding:6px 18px;border-radius:999px;border:none;cursor:pointer">+</button>
+<button onclick="zoomImg(0.8)" style="font-size:22px;padding:6px 18px;border-radius:999px;border:none;cursor:pointer;margin-left:8px">−</button>
+<button onclick="closeBox()" style="font-size:18px;padding:6px 18px;border-radius:999px;border:none;cursor:pointer;margin-left:8px">Close</button></div></div>
+<script>
+var z=1;
+function closeBox(){document.getElementById('lightbox').style.display='none'}
+function zoomImg(f){z*=f;document.getElementById('lightImg').style.transform='scale('+z+')'}
+document.querySelectorAll('#photos img, .gallery img, figure img').forEach(function(im){im.style.cursor='zoom-in';im.onclick=function(e){e.preventDefault();z=1;var li=document.getElementById('lightImg');li.src=im.src;li.style.transform='scale(1)';document.getElementById('lightbox').style.display='flex'}});
+document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this)closeBox()});
+</script></body>
 </html>

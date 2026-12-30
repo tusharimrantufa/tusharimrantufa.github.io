@@ -500,5 +500,15 @@ document.getElementById('lightbox').addEventListener('click',function(e){if(e.ta
 </script><style id="gmail-permanent">
 header a[href^="mailto"],a[href^="mailto"]{background:#fff!important;color:#111!important;border:3px solid transparent!important;background-image:linear-gradient(#fff,#fff),linear-gradient(90deg,#4285f4 0 25%,#ea4335 25% 50%,#fbbc05 50% 75%,#34a853 75% 100%)!important;background-origin:border-box!important;background-clip:padding-box,border-box!important;border-radius:8px!important}
 header a[href^="mailto"] *,a[href^="mailto"] *{color:#111!important;background:transparent!important}
-</style></body>
+</style><div style="text-align:center;padding:28px"><button onclick="window.print()" style="background:#0b2239;color:#facc15;border:2px solid #c9a227;padding:14px 28px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer">Download Portfolio (PDF)</button></div>
+<script>
+(function(){
+ var dict={'About Me':'আমার সম্পর্কে','Education':'শিক্ষা','Experience':'অভিজ্ঞতা','Skills':'দক্ষতা','Certificates':'সার্টিফিকেট','Photos':'ছবি','Contact':'যোগাযোগ','Focus Areas':'আগ্রহের ক্ষেত্র','Languages':'ভাষা'};
+ function setBN(){document.querySelectorAll('h1,h2,h3,a,button').forEach(function(el){var t=el.textContent.trim();if(dict[t]){el.dataset.en=t;el.textContent=dict[t]}})}
+ function setEN(){document.querySelectorAll('[data-en]').forEach(function(el){el.textContent=el.dataset.en})}
+ document.querySelectorAll('button,a').forEach(function(el){var t=el.textContent.trim();
+  if(t==='বাংলা')el.onclick=function(e){e.preventDefault();setBN()};
+  if(t==='EN')el.onclick=function(e){e.preventDefault();setEN()};});
+})();
+</script></body>
 </html>

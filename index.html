@@ -397,7 +397,7 @@ document.getElementById('visTotal').innerHTML='<img alt="Total visits" src="http
 document.getElementById('visToday').innerHTML='<img alt="Today visits" src="https://visitor-badge.laobi.icu/badge?page_id=tusharimrantufa.github.io.'+d+'&left_text=today">';})();
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-<script>function setLang(l){document.cookie='googtrans=/en/'+l+';path=/';document.cookie='googtrans=/en/'+l+';path=/;domain=.tusharimrantufa.github.io';location.reload()}</script><button id="topbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+<script>function setLang(l){if(l==='en'){document.cookie='googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT';document.cookie='googtrans=;path=/;domain=.tusharimrantufa.github.io;expires=Thu, 01 Jan 1970 00:00:00 GMT';location.reload();return;}document.cookie='googtrans=/en/'+l+';path=/';location.reload()}</script><button id="topbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
 <!-- innovative-pack -->
 <style>
 #darkToggle{position:fixed;right:18px;top:150px;z-index:99;width:48px;height:48px;border-radius:50%;border:2px solid #c9a227;background:#0a2540;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}

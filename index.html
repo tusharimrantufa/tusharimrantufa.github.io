@@ -412,7 +412,7 @@ body.dark section,body.dark .card{background:#111c2e!important;color:#e5edf7!imp
 @keyframes scroll{to{transform:translateX(-100%)}}
 </style>
 <div class="marquee"><span>Business Communication | Consumer Behaviour | AI in Business | Data-informed Storytelling | Public Relations | Video & Content | Research & Analytics |</span></div>
-<button id="darkToggle" title="Dark / light mode">Light ●</button>
+<button id="darkToggle" title="Dark / light mode"><span id="ltOpt" style="background:#c9a227;color:#111;border-radius:999px;padding:2px 8px">Light</span> <span id="dkOpt" style="padding:2px 8px">Dark</span></button>
 <a id="waFloat" href="https://wa.me/8801604465544" target="_blank" rel="noopener">WhatsApp</a>
 <script>
 (function(){
@@ -422,7 +422,7 @@ body.dark section,body.dark .card{background:#111c2e!important;color:#e5edf7!imp
   var i=0,j=0,del=false;
   setInterval(function(){var w=roles[i];t.textContent='I explore '+w.slice(0,j)+(del?'':'|');
    if(!del){j++;if(j>w.length){del=true;j=w.length;}}else{j--;if(j===0){del=false;i=(i+1)%roles.length;}}},130);}
- document.getElementById('darkToggle').onclick=function(){document.body.classList.toggle('dark');this.textContent=document.body.classList.contains('dark')?'● Dark':'Light ●';};
+ document.getElementById('darkToggle').onclick=function(){document.body.classList.toggle('dark');var d=document.body.classList.contains('dark');document.getElementById('ltOpt').style.cssText=d?'padding:2px 8px':'background:#c9a227;color:#111;border-radius:999px;padding:2px 8px';document.getElementById('dkOpt').style.cssText=d?'background:#c9a227;color:#111;border-radius:999px;padding:2px 8px':'padding:2px 8px';};
  var secs=document.querySelectorAll('section');secs.forEach(function(x){x.classList.add('reveal')});
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.08});
  secs.forEach(function(x){io.observe(x)});

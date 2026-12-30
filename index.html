@@ -497,5 +497,8 @@ function closeBox(){document.getElementById('lightbox').style.display='none'}
 function zoomImg(f){z*=f;document.getElementById('lightImg').style.transform='scale('+z+')'}
 document.querySelectorAll('#photos img, .gallery img, figure img').forEach(function(im){im.style.cursor='zoom-in';im.onclick=function(e){e.preventDefault();z=1;var li=document.getElementById('lightImg');li.src=im.src;li.style.transform='scale(1)';document.getElementById('lightbox').style.display='flex'}});
 document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this)closeBox()});
-</script></body>
+</script><style id="gmail-permanent">
+header a[href^="mailto"],a[href^="mailto"]{background:#fff!important;color:#111!important;border:3px solid transparent!important;background-image:linear-gradient(#fff,#fff),linear-gradient(90deg,#4285f4 0 25%,#ea4335 25% 50%,#fbbc05 50% 75%,#34a853 75% 100%)!important;background-origin:border-box!important;background-clip:padding-box,border-box!important;border-radius:8px!important}
+header a[href^="mailto"] *,a[href^="mailto"] *{color:#111!important;background:transparent!important}
+</style></body>
 </html>
